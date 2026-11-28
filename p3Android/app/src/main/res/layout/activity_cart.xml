@@ -22,6 +22,11 @@
         android:textSize="20sp"
         android:text="Total: 0.00 EUR"/>
     <Button
+        android:id="@+id/btnCheckout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Comprar" />
+    <Button
         android:id="@+id/btnVolverCatalogo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

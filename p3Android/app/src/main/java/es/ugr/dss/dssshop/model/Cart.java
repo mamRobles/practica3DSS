@@ -12,7 +12,7 @@ public class Cart {
     public static void remove(int position) { items.remove(position); }
 
     public static List<Product> getItems() { return items; }
-
+    public static void clear(){items.clear();}
     public static double getTotal() {
         double total = 0;
         for (int i = 0; i < items.size(); i++ ) {
