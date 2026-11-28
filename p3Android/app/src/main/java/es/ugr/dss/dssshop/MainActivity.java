@@ -1,7 +1,9 @@
 package es.ugr.dss.dssshop;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,6 +31,10 @@ public class MainActivity extends AppCompatActivity {
         recyclerProducts = findViewById(R.id.recyclerProducts);
         recyclerProducts.setLayoutManager(new LinearLayoutManager(this));
         loadProducts();
+
+        Button btnVerCarrito = findViewById(R.id.btnVerCarrito);
+        btnVerCarrito.setOnClickListener(v->
+                startActivity(new Intent(MainActivity.this, CartActivity.class)));
     }
 
     private void loadProducts() {

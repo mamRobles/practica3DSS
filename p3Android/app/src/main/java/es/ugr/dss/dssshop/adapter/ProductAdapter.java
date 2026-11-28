@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Locale;
 
 import es.ugr.dss.dssshop.R;
+import es.ugr.dss.dssshop.model.Cart;
 import es.ugr.dss.dssshop.model.Product;
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
@@ -23,7 +24,6 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
     public ProductAdapter(List<Product> products) {
         this.products = products;
     }
-    // onCreateViewHolder: inflar item_product.xml
     @NonNull
     @Override
     public ProductViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
@@ -31,24 +31,23 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
                 .inflate(R.layout.item_product, parent, false);
         return new ProductViewHolder(row);
     }
-    // onBindViewHolder: asignar nombre y precio
     @Override
     public void onBindViewHolder(ProductViewHolder holder, int position) {
         Product p = products.get(position);
-        holder.txtName.setText(p.getProductoNombre());
-        holder.txtPrice.setText(String.format(Locale.getDefault(), "%.2f EUR", p.getProductoPrice()));
-        // El boton Add no tiene accion en esta sesion.
-        //  Pero para el aviso enseñado en clase hace falta esto:
-        holder.btnAdd.setOnClickListener(v ->
-                Toast.makeText(holder.itemView.getContext(),
-                        p.getProductoNombre() + " added to cart", Toast.LENGTH_SHORT).show());
+        holder.txtName.setText(p.getName());
+        holder.txtPrice.setText(String.format(Locale.getDefault(), "%.2f EUR", p.getPrice()));
+        // añadimos producto (ahora si tiene funcion)
+        holder.btnAdd.setOnClickListener(v -> {
+            Cart.add(p);
+            Toast.makeText(holder.itemView.getContext(),
+                    p.getName() + " added to cart", Toast.LENGTH_SHORT).show();
+        });
     }
 
     @Override
     public int getItemCount() {
         return products.size();
     }
-    // ProductViewHolder: referencias a las vistas
     static class ProductViewHolder extends RecyclerView.ViewHolder {
         final TextView txtName;
         final TextView txtPrice;
