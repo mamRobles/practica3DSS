@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import com.dss.p1.model.Producto;
 import com.dss.p1.service.ProductoService;
@@ -30,6 +33,7 @@ public class ApiController {
     record CheckoutRequest(List<Item> items) {}
     record Item(Long productId, Integer quantity) {}
     record Store(String name, double lat, double lon) {}
+    record NuevoProducto(String name, Double price) {}
 
         //Añadimos los bares más top de granada. 
         // El moderno buen precio/calidad
@@ -72,5 +76,30 @@ public class ApiController {
                 "username", auth.getName(),
                 "items", lineas,
                 "total", Math.round(total * 100) / 100.0));
+    }
+    
+    @PostMapping("/products")
+    public ResponseEntity<?> addProduct(@RequestBody NuevoProducto req) {
+        if (req == null || req.name() == null || req.name().isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "El nombre del producto es obligatorio"));
+        }
+        if (req.price() == null || req.price() < 0) {
+            return ResponseEntity.badRequest().body(Map.of("error", "El precio es obligatorio y no puede ser negativo"));
+        }
+        Producto p = new Producto();
+        p.setName(req.name().trim());
+        p.setPrice(req.price());
+        productService.saveProduct(p);
+        return ResponseEntity.status(HttpStatus.CREATED).body(p);
+    }
+
+    @DeleteMapping("/products/{id}")
+    public ResponseEntity<?> deleteProduct(@PathVariable("id") Long id) {
+        if (productService.getProductById(id) == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "No existe ningún producto con id " + id));
+        }
+        productService.deleteProduct(id);
+        return ResponseEntity.noContent().build();
     }
 }
