@@ -35,6 +35,8 @@ public class MainActivity extends AppCompatActivity {
         Button btnVerCarrito = findViewById(R.id.btnVerCarrito);
         btnVerCarrito.setOnClickListener(v->
                 startActivity(new Intent(MainActivity.this, CartActivity.class)));
+        findViewById(R.id.btnVerTiendas).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, MapActivity.class)));
     }
 
     private void loadProducts() {
