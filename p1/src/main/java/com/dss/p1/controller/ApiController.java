@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.dss.p1.model.Producto;
 import com.dss.p1.service.ProductoService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/api")
@@ -27,7 +29,20 @@ public class ApiController {
     // Body de POST /api/checkout: {"items":[{"productId":1,"quantity":2}]}
     record CheckoutRequest(List<Item> items) {}
     record Item(Long productId, Integer quantity) {}
+    record Store(String name, double lat, double lon) {}
 
+        //Añadimos los bares más top de granada. 
+        // El moderno buen precio/calidad
+        // EL clásico que no falla
+        // El antiguo prestigioso
+    @GetMapping("/stores")
+    public List<Store> getStores() {
+        return List.of(
+                new Store("Tango Bar Granada", 37.17682169613821, -3.6089943048461643),
+                new Store("Café Fútbol", 37.17237669859643, -3.5969862029986657),
+                new Store("Restaurante Chikito", 37.1720404714834, -3.5977276925021227));
+    }
+    
     @GetMapping("/products")
     public List<Producto> getProducts() {
         return productService.getAllProducts().stream()
